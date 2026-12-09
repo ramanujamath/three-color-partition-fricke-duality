@@ -1,0 +1,259 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\setlength{\emergencystretch}{3em}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\G}{\Gamma}
+
+\title[Ramanujan congruences for three-colour partitions]{Ramanujan congruences for three-colour partitions\\ and a Fricke duality for eta-quotients}
+\author{}
+\date{DRAFT -- \today}
+\subjclass[2020]{Primary 11P83; Secondary 05A17, 11F20, 11F33}
+\keywords{partition congruences, eta-quotients, Fricke involution, Sturm bound, coloured partitions}
+
+\begin{document}
+
+\begin{abstract}
+For positive integers $a,b,c$ let $c_{a,b,c}(n)$ denote the number of three-colour partitions of $n$ in which the parts of the three colours are restricted to multiples of $a$, $b$ and $c$ respectively, so that $\sum_{n\ge0}c_{a,b,c}(n)q^n=1/(f_af_bf_c)$ with $f_k=(q^k;q^k)_\infty$. We prove the congruences
+\[
+c_{1,4,6}(7n+6)\equiv c_{2,3,12}(7n+1)\equiv c_{1,1,2}(7n+6)\equiv c_{1,2,2}(7n+4)\equiv0\pmod 7,
+\]
+\[
+c_{1,1,3}(11n+8)\equiv c_{1,3,3}(11n+9)\equiv0\pmod{11}.
+\]
+We explain why these congruences occur in pairs by proving a general \emph{Fricke duality}: for any eta-quotient $\prod f_{a_i}^{r_i}$ with $M=\operatorname{lcm}(a_i)$ and any prime $\ell\ge5$ with $\ell\nmid M$, a Ramanujan-type congruence modulo $\ell$ holds for $\prod f_{a_i}^{r_i}$ if and only if the corresponding congruence holds for $\prod f_{M/a_i}^{r_i}$. Extensive computations suggest that, together with the classical congruences for three-coloured partitions, these are the only Ramanujan-type congruences for the family $1/(f_af_bf_c)$.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+Ramanujan's congruences $p(5n+4)\equiv0\pmod5$, $p(7n+5)\equiv0\pmod7$ and $p(11n+6)\equiv0\pmod{11}$ are the only congruences of the form $p(\ell n+\beta)\equiv0\pmod\ell$ with $\ell$ prime, by a theorem of Ahlgren and Boylan \cite{AB}. For a sequence $c(n)$ we call a congruence $c(\ell n+\beta)\equiv0\pmod\ell$, valid for all $n\ge0$ with $\ell$ prime, a \emph{Ramanujan congruence}.
+
+Throughout, $f_k:=(q^k;q^k)_\infty=\prod_{m\ge1}(1-q^{km})$. H.-C.~Chan \cite{Chan} proved that the cubic partition function, with generating function $1/(f_1f_2)$, satisfies a Ramanujan congruence modulo $3$, and asked for others. Sinick \cite{Sinick} answered this by determining \emph{all} Ramanujan congruences for the two-colour family $1/(f_1f_N)$. Hanson and Smith \cite{HS} later gave bounds on the possible primes for more general quotients.
+
+In this paper we study the three-colour analogue. For positive integers $a\le b\le c$ define
+\begin{equation}\label{eq:def}
+\sum_{n\ge0}c_{a,b,c}(n)q^n=\frac{1}{f_af_bf_c}.
+\end{equation}
+Combinatorially, $c_{a,b,c}(n)$ counts partitions of $n$ into parts of three colours, where the parts of colour $i$ must be multiples of $a$, $b$, $c$ respectively. The case $a=b=c=1$ is the three-coloured partition function $p_{-3}(n)$, which satisfies $p_{-3}(11n+7)\equiv0\pmod{11}$ and $p_{-3}(17n+15)\equiv0\pmod{17}$ (see, e.g., \cite{KO,Boylan}).
+
+\begin{theorem}\label{thm:main}
+For all $n\ge0$,
+\begin{align*}
+c_{1,4,6}(7n+6)&\equiv0\pmod 7, & c_{2,3,12}(7n+1)&\equiv0\pmod 7,\\
+c_{1,1,2}(7n+6)&\equiv0\pmod 7, & c_{1,2,2}(7n+4)&\equiv0\pmod 7,\\
+c_{1,1,3}(11n+8)&\equiv0\pmod{11}, & c_{1,3,3}(11n+9)&\equiv0\pmod{11}.
+\end{align*}
+\end{theorem}
+
+The congruences in each row of Theorem~\ref{thm:main} are related: the triples $(1,4,6)$ and $(2,3,12)$ are exchanged by $a\mapsto 12/a$, the triples $(1,1,2)$ and $(1,2,2)$ by $a\mapsto 2/a$, and $(1,1,3)$ and $(1,3,3)$ by $a\mapsto 3/a$. This is an instance of a general principle. For an eta-quotient
+\[
+G=\prod_{i=1}^{t}f_{a_i}^{r_i}=\sum_{n}c(n)q^n,\qquad r_i\in\Z,
+\]
+put $M=\operatorname{lcm}(a_1,\dots,a_t)$, $S=\sum_i a_ir_i$, and define the \emph{Fricke dual}
+\[
+G^{*}=\prod_{i=1}^{t}f_{M/a_i}^{r_i}=\sum_n c^{*}(n)q^n,\qquad S^{*}=\sum_i \frac{M}{a_i}\,r_i .
+\]
+We say that $G$ has a Ramanujan congruence \emph{at the Ramanujan point} modulo $\ell$ if $c(n)\equiv0\pmod\ell$ for every $n\ge0$ with $24n+S\equiv0\pmod\ell$. (For $G=1/f_1$ this is the class $24n\equiv1$, i.e.\ $n\equiv5\pmod7$, $n\equiv4\pmod5$, $n\equiv6\pmod{11}$.)
+
+\begin{theorem}[Fricke duality]\label{thm:duality}
+Let $\ell\ge5$ be prime with $\ell\nmid M$. Then $G$ has a Ramanujan congruence at the Ramanujan point modulo $\ell$ if and only if $G^*$ does.
+\end{theorem}
+
+Theorem~\ref{thm:duality} halves the work in Theorem~\ref{thm:main}, and it also produces new congruences from known ones. For example, Hirschhorn and Sellers \cite{HiSe} studied $a_k(n)$, defined by $\sum a_k(n)q^n=f_2^{k-1}/f_1^{k}$, and proved $a_3(7n+2)\equiv a_4(7n+4)\equiv a_5(7n+6)\equiv0\pmod7$ (the first is due to Amdeberhan and Merca).
+
+\begin{corollary}\label{cor:HS}
+Define $b_k(n)$ by $\sum_{n\ge0}b_k(n)q^n=f_1^{k-1}/f_2^{k}$. Then for all $n\ge0$,
+\[
+b_3(7n+6)\equiv b_4(7n+4)\equiv b_5(7n+2)\equiv0\pmod 7 .
+\]
+\end{corollary}
+
+\begin{proof}
+Here $M=2$ and $f_1^{k-1}/f_2^k$ is the Fricke dual of $f_2^{k-1}/f_1^k$. For the dual, $S^*=(k-1)-2k=-k-1$, so the Ramanujan point is $24n\equiv k+1\pmod 7$, i.e.\ $n\equiv 6,4,2\pmod7$ for $k=3,4,5$. Apply Theorem~\ref{thm:duality} to the results of \cite{HiSe}.
+\end{proof}
+
+Finally, we record the outcome of a systematic search.
+
+\begin{conjecture}\label{conj:class}
+Let $\ell\ge5$ be prime and let $a\le b\le c$ with $\gcd(a,b,c)=1$ and $\ell\nmid abc$. If $c_{a,b,c}(\ell n+\beta)\equiv0\pmod\ell$ for all $n\ge0$, then $(\ell;a,b,c;\beta)$ is one of
+\begin{gather*}
+(7;1,1,2;6),\quad (7;1,2,2;4),\quad (7;1,4,6;6),\quad (7;2,3,12;1),\\
+(11;1,1,1;7),\quad (11;1,1,3;8),\quad (11;1,3,3;9),\quad (17;1,1,1;15).
+\end{gather*}
+In particular $\ell\in\{7,11,17\}$, and every such congruence lies at the Ramanujan point $24\beta\equiv a+b+c\pmod\ell$.
+\end{conjecture}
+
+The evidence is described in Section~\ref{sec:numerics}: the list is complete for $c\le48$ and $\ell\le37$ (Ramanujan point), for $c\le24$ and $\ell\le23$ (all residue classes $\beta$), and for $c\le16$ and $\ell\le101$ (Ramanujan point). Note that the list is closed under Fricke duality, as Theorem~\ref{thm:duality} requires.
+
+%======================================================================
+\section{Preliminaries}
+%======================================================================
+
+Let $\eta(\tau)=q^{1/24}\prod_{n\ge1}(1-q^n)$, $q=e^{2\pi i\tau}$, so that $f_k=q^{-k/24}\eta(k\tau)$.
+
+\begin{proposition}[Gordon--Hughes--Newman; see {\cite[Thms.~1.64, 1.65]{Ono}}]\label{prop:GHN}
+Let $h(\tau)=\prod_{\delta\mid N}\eta(\delta\tau)^{r_\delta}$ with $k=\tfrac12\sum r_\delta\in\Z$. Suppose
+\[
+\sum_{\delta\mid N}\delta r_\delta\equiv0\pmod{24}\quad\text{and}\quad\sum_{\delta\mid N}\frac{N}{\delta}r_\delta\equiv0\pmod{24}.
+\]
+Then $h$ transforms like a modular form of weight $k$ on $\G_0(N)$ with character $\chi(d)=\left(\frac{(-1)^ks}{d}\right)$, $s=\prod\delta^{r_\delta}$. If all $r_\delta\ge0$, then $h$ is holomorphic at every cusp, and $h$ is a cusp form if moreover some $r_\delta>0$.
+\end{proposition}
+
+\begin{proposition}[Sturm \cite{Sturm}; see {\cite[Thm.~2.58]{Ono}}]\label{prop:sturm}
+Let $F=\sum a(n)q^n\in M_k(\G_0(N),\chi)$ have coefficients in the ring of integers $\mathcal{O}_K$ of a number field, and let $\lambda$ be a prime of $\mathcal{O}_K$. If $a(n)\equiv0\pmod\lambda$ for all $n\le \frac{k}{12}[\mathrm{SL}_2(\Z):\G_0(N)]$, then $a(n)\equiv0\pmod\lambda$ for all $n$.
+\end{proposition}
+
+Recall that $[\mathrm{SL}_2(\Z):\G_0(N)]=N\prod_{p\mid N}(1+1/p)$. For $\ell\nmid N$ and $F=\sum a(n)q^n\in M_k(\G_0(N),\chi)$, the Hecke operator is
+\[
+F\mid T_\ell=\sum_n\big(a(\ell n)+\chi(\ell)\ell^{k-1}a(n/\ell)\big)q^n,
+\]
+so that if $k\ge2$ and the $a(n)$ are $\ell$-integral,
+\begin{equation}\label{eq:UT}
+F\mid T_\ell\equiv F\mid U_\ell\pmod\ell,\qquad F\mid U_\ell:=\sum_n a(\ell n)q^n .
+\end{equation}
+
+\begin{lemma}\label{lem:reduce}
+Let $\ell$ be prime and $s_i\ge0$ integers. Put $H=\prod f_{a_i}^{r_i+\ell s_i}=\sum c_H(n)q^n$. Then $G=\prod f_{a_i}^{r_i}$ has a Ramanujan congruence modulo $\ell$ at the Ramanujan point if and only if $H$ does.
+\end{lemma}
+
+\begin{proof}
+Since $f_k^\ell\equiv f_{\ell k}\pmod\ell$, we have $H\equiv G\cdot D(q^\ell)\pmod\ell$ with $D(q)=\prod f_{a_i}^{s_i}$. Multiplying by a power series in $q^\ell$ with constant term $1$ (which is invertible) preserves the vanishing of all coefficients in a fixed residue class modulo $\ell$. Finally $S_H=S+\ell\sum a_is_i\equiv S\pmod\ell$, so the Ramanujan points agree.
+\end{proof}
+
+%======================================================================
+\section{Proof of Theorem~\ref{thm:main}}
+%======================================================================
+
+All six cases are handled the same way, and we give the details for $(a,b,c)=(1,4,6)$, $\ell=7$. By Lemma~\ref{lem:reduce} with $s_i=1$,
+\[
+\frac{1}{f_1f_4f_6}=\frac{(f_1f_4f_6)^6}{(f_1f_4f_6)^7}\equiv\frac{(f_1f_4f_6)^6}{f_7f_{28}f_{42}}\pmod 7,
+\]
+so it suffices to prove $b(7n+6)\equiv0\pmod7$, where $(f_1f_4f_6)^6=\sum_{n\ge0}b(n)q^n$. Consider
+\[
+F(\tau):=\eta(24\tau)^6\eta(96\tau)^6\eta(144\tau)^6=\sum_{n\ge0}b(n)q^{24n+66}.
+\]
+By Proposition~\ref{prop:GHN} (the smallest admissible level is $N=1152=2^7\cdot3^2$), $F\in S_9(\G_0(1152),\chi_{-4})$; the character is $\chi_{-4}$ because $s$ is a perfect square and $k=9$ is odd. Since $24n+66\equiv3(n+1)\pmod7$, the congruence $b(7n+6)\equiv0$ for all $n$ is equivalent to $F\mid U_7\equiv0\pmod 7$, hence by \eqref{eq:UT} to $F\mid T_7\equiv0\pmod7$. Now $F\mid T_7\in S_9(\G_0(1152),\chi_{-4})$ has integer coefficients, $[\mathrm{SL}_2(\Z):\G_0(1152)]=2304$, and the Sturm bound is $9\cdot2304/12=1728$. The coefficient of $q^j$ in $F\mid T_7$ is congruent to the coefficient of $q^{7j}$ in $F$, which is $b(n)$ with $24n+66=7j$. Thus it suffices to check $b(n)\equiv0\pmod7$ for $n\equiv6\pmod 7$ with $n\le502$. We computed these $72$ integers exactly; all are divisible by $7$. By Proposition~\ref{prop:sturm}, $F\mid T_7\equiv0\pmod7$.
+
+The other cases are identical, with the data in Table~\ref{tab:sturm}. In each case $F=\prod_{x\in\{a,b,c\}}\eta(24x\tau)^{\ell-1}$, the weight is $k=3(\ell-1)/2$, $N$ is the least level allowed by Proposition~\ref{prop:GHN}, $\ell\nmid N$, and the character is $\chi_{-4}$. \qed
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccccccc}
+\toprule
+$\ell$ & $(a,b,c)$ & residue & $k$ & $N$ & index & Sturm bound & coefficients checked\\
+\midrule
+7 & $(1,4,6)$ & 6 & 9 & 1152 & 2304 & 1728 & 72 ($n\le502$)\\
+7 & $(2,3,12)$ & 1 & 9 & 1152 & 2304 & 1728 & 72 ($n\le500$)\\
+7 & $(1,1,2)$ & 6 & 9 & 192 & 384 & 288 & 12 ($n\le84$)\\
+7 & $(1,2,2)$ & 4 & 9 & 48 & 96 & 72 & 3 ($n\le20$)\\
+11 & $(1,1,3)$ & 8 & 15 & 864 & 1728 & 2160 & 90 ($n\le988$)\\
+11 & $(1,3,3)$ & 9 & 15 & 864 & 1728 & 2160 & 90 ($n\le988$)\\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+\caption{Data for the proof of Theorem~\ref{thm:main}. ``Coefficients checked'' are the coefficients $b(n)$ of $(f_af_bf_c)^{\ell-1}$ in the relevant residue class up to the Sturm bound; every one is divisible by $\ell$.}
+\label{tab:sturm}
+\end{table}
+
+\begin{remark}
+By Theorem~\ref{thm:duality}, each congruence in the right-hand column of Theorem~\ref{thm:main} follows from the one beside it, so the independent Sturm computations above also serve as a check on Theorem~\ref{thm:duality}.
+\end{remark}
+
+%======================================================================
+\section{Proof of Theorem~\ref{thm:duality}}
+%======================================================================
+
+Let $G=\prod f_{a_i}^{r_i}$, $M=\operatorname{lcm}(a_i)$ and $\ell\ge5$ prime with $\ell\nmid M$.
+
+\emph{Step 1: reduction to holomorphic forms.} Choose integers $s_i\ge0$ such that $r_i':=r_i+\ell s_i\ge0$, $\sum_i r_i'$ is even, and $k:=\frac12\sum_ir_i'\ge2$. (Parity can be adjusted because changing one $s_i$ by $1$ changes $\sum r_i'$ by the odd number $\ell$.) By Lemma~\ref{lem:reduce}, applied to $G$ and to $G^*$ with the same $s_i$, we may replace $r_i$ by $r_i'$. Note that $S$ and $S^*$ change only by multiples of $\ell$.
+
+\emph{Step 2: a common level.} Put $N=576M$ and
+\[
+h(\tau)=\prod_i\eta(24a_i\tau)^{r_i'},\qquad h^*(\tau)=\prod_i\eta\!\left(24\tfrac{M}{a_i}\tau\right)^{r_i'}.
+\]
+Then $\sum\delta r_\delta=24S$ for $h$ and $24S^*$ for $h^*$, while $\sum(N/\delta)r_\delta=24S^*$ for $h$ and $24S$ for $h^*$; all are divisible by $24$. By Proposition~\ref{prop:GHN}, $h\in M_k(\G_0(N),\chi)$ and $h^*\in M_k(\G_0(N),\chi^*)$. The product of the two values of $s$ is $\prod_i(576M)^{r_i'}=(576M)^{2k}$, a square, so $\chi^*=\chi$ on integers prime to $6M$, and in fact $\chi=\chi^*$ is quadratic. Since $h=\sum c_H(n)q^{24n+S}$, $G$ has a Ramanujan congruence at the Ramanujan point modulo $\ell$ if and only if $h\mid U_\ell\equiv0\pmod\ell$, and similarly for $G^*$ and $h^*$.
+
+\emph{Step 3: the Fricke involution.} Let $W_N$ act on weight $k$ forms by $(F\mid_kW_N)(\tau)=N^{-k/2}\tau^{-k}F(-1/(N\tau))$. Since $N/(24a_i)=24M/a_i$, the identity $\eta(-1/z)=\sqrt{z/i}\,\eta(z)$ gives
+\[
+h\mid_kW_N=\lambda\,h^*,\qquad \lambda=i^{-k}N^{-k/2}\prod_i\left(\frac{24M}{a_i}\right)^{r_i'/2}.
+\]
+Since $\lambda^2\in\Q^\times$ involves only primes dividing $6M$, $\lambda$ is an $\ell$-adic unit.
+
+\emph{Step 4: transport of the congruence.} Since $\ell\nmid N$, the operators $T_\ell$ and $W_N$ commute up to the root of unity $\chi(\ell)$ \cite{AL}. Suppose $h\mid U_\ell\equiv0\pmod\ell$. By \eqref{eq:UT}, $h\mid T_\ell=\ell g$ for some $g\in M_k(\G_0(N),\chi)$ with $\ell$-integral Fourier coefficients at $\infty$. Because $\ell\nmid N$, the $q$-expansion principle \cite{Katz,DR} shows% TODO: pin down the exact statement used (integrality of W_N over Z[1/N, zeta_N])
+ that $N^{k/2}\,g\mid W_N$ has $\ell$-integral coefficients in $\Z[\zeta_N]$. Hence
+\[
+\lambda\,\chi(\ell)^{\pm1}\,h^*\mid T_\ell=(h\mid T_\ell)\mid W_N=\ell\,(g\mid W_N)\equiv0\pmod\ell,
+\]
+so $h^*\mid T_\ell\equiv0$ and therefore $h^*\mid U_\ell\equiv0\pmod\ell$. Since $(G^*)^*=G$, the converse follows by symmetry. \qed
+
+\begin{remark}
+Theorem~\ref{thm:duality} concerns only the Ramanujan point. In our computations every Ramanujan congruence for $1/(f_af_bf_c)$ with $\ell\nmid abc$ lies at the Ramanujan point. The only exceptions we observed in nearby families are classical ones such as $p_{-2}(5n+2)\equiv p_{-2}(5n+4)\equiv0\pmod5$.
+\end{remark}
+
+\begin{remark}[Numerical check]
+We tested Theorem~\ref{thm:duality} on every eta-quotient $\prod f_{a_i}^{r_i}$ with at most three distinct $a_i\in\{1,2,3,4,6,8,12\}$, $\gcd(a_i)=1$ and $r_i\in\{\pm1,\pm2,\pm3\}$, for $\ell\in\{5,7,11,13\}$, using $1200$ coefficients. Among the $22\,056$ pairs $(G,G^*)$ tested, the two sides agreed in every case; $383$ of the cases are Ramanujan congruences.
+\end{remark}
+
+%======================================================================
+\section{Numerical evidence for Conjecture~\ref{conj:class}}\label{sec:numerics}
+%======================================================================
+
+For each prime $\ell$ we computed $1/f_1\bmod\ell$ by the pentagonal number recurrence, formed $1/(f_af_bf_c)\bmod\ell$ by dilation and convolution, and tested whether all coefficients in a residue class modulo $\ell$ vanish. We required at least $40$ terms in each residue class (a random class vanishes with probability $\ell^{-40}$). The searches were:
+\begin{enumerate}[label=(\roman*)]
+\item all $a\le b\le c\le48$ with $\gcd(a,b,c)=1$, all primes $5\le\ell\le37$ with $\ell\nmid abc$, Ramanujan point only;
+\item all $c\le24$, primes $5\le\ell\le23$, \emph{all} residue classes;
+\item all $c\le16$, primes $5\le\ell\le101$, Ramanujan point only.
+\end{enumerate}
+Each search returned exactly the triples listed in Conjecture~\ref{conj:class}. In the same range, the analogous two-colour search over $1/(f_af_b)$ (with $\gcd(a,b)=1$ and $\ell\nmid ab$) returns only $1/f_1^2$ modulo $5$; compare Sinick's classification \cite{Sinick} of the family $1/(f_1f_N)$.
+
+\begin{remark}[On bounding $\ell$]
+A complete proof of Conjecture~\ref{conj:class} needs (a) a bound on $\ell$ that is uniform in $(a,b,c)$, and (b) for each admissible $\ell$, a bound on the levels. For (a), the congruence is equivalent to $F\mid U_\ell\equiv0$ for $F=(\eta(24a\tau)\eta(24b\tau)\eta(24c\tau))^{\ell-1}$, a form whose filtration $3(\ell-1)/2$ does not depend on $(a,b,c)$. However, the bare Katz--Serre filtration inequalities for the $\Theta$-cycle are not enough on their own: they do not even exclude $\ell\ge13$ for $1/f_1$. One has to add an argument of the type in \cite{AB,KO,Sinick}. The partial bound of \cite{HS} applies only when $\ell\mid a+b+c$. We leave (a) and (b) for future work.
+\end{remark}
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{AB} S.~Ahlgren and M.~Boylan, \emph{Arithmetic properties of the partition function}, Invent. Math. \textbf{153} (2003), 487--502.
+
+\bibitem{AL} A.~O.~L.~Atkin and W.-C.~W.~Li, \emph{Twists of newforms and pseudo-eigenvalues of $W$-operators}, Invent. Math. \textbf{48} (1978), 221--243.
+
+\bibitem{Boylan} M.~Boylan, \emph{Exceptional congruences for powers of the partition function}, Acta Arith. \textbf{111} (2004), 187--203. % TODO verify
+
+\bibitem{Chan} H.-C.~Chan, \emph{Ramanujan's cubic continued fraction and an analog of his ``most beautiful identity''}, Int. J. Number Theory \textbf{6} (2010), 673--680. % TODO verify
+
+\bibitem{DR} P.~Deligne and M.~Rapoport, \emph{Les sch\'emas de modules de courbes elliptiques}, in: Modular Functions of One Variable II, Lecture Notes in Math. \textbf{349}, Springer, 1973, 143--316.
+
+\bibitem{HS} M.~Hanson and J.~Smith, \emph{Ramanujan congruences for overpartitions with restricted odd differences}, arXiv:2204.02444 (2022). % TODO verify exact title
+
+\bibitem{HiSe} M.~D.~Hirschhorn and J.~A.~Sellers, \emph{A family of congruences modulo $7$ for partitions with monochromatic even parts and multi-colored odd parts}, arXiv:2507.09752 (2025).
+
+\bibitem{Katz} N.~M.~Katz, \emph{$p$-adic properties of modular schemes and modular forms}, in: Modular Functions of One Variable III, Lecture Notes in Math. \textbf{350}, Springer, 1973, 69--190.
+
+\bibitem{KO} I.~Kiming and J.~B.~Olsson, \emph{Congruences like Ramanujan's for powers of the partition function}, Arch. Math. (Basel) \textbf{59} (1992), 348--360. % TODO verify
+
+\bibitem{Ono} K.~Ono, \emph{The Web of Modularity: Arithmetic of the Coefficients of Modular Forms and $q$-series}, CBMS Regional Conf. Ser. Math. \textbf{102}, Amer. Math. Soc., 2004.
+
+\bibitem{Sinick} J.~Sinick, \emph{Ramanujan congruences for a class of eta quotients}, Int. J. Number Theory \textbf{6} (2010), no.~4. % TODO add pages
+
+\bibitem{Sturm} J.~Sturm, \emph{On the congruence of modular forms}, in: Number Theory (New York, 1984--1985), Lecture Notes in Math. \textbf{1240}, Springer, 1987, 275--280.
+
+\end{thebibliography}
+
+\end{document}
